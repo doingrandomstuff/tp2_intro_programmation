@@ -30,6 +30,7 @@ while True:
     elif choix == 3:
         reapprovisionner(donnees)
     elif choix == 4:
+        print("\n--------------VENTE--------------\n"
         vente.enregistrer_vente()
     elif choix == 5:
         vente.historique()
