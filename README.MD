@@ -37,7 +37,7 @@ Product ids are strings because JSON only accepts text keys.
 * Contains products, sales and the two id counters
 * One single file, so a sale (stock update plus history entry) is saved in one write and never partially
 
-### main.py
+### menu.py
 * Loads the data once at startup, stops without touching the file if it is invalid
 * Menu in a `while` loop: 1 add product, 2 catalogue, 3 restock, 4 register a sale, 5 sales history, 0 quit
 * Handles invalid menu choices
@@ -58,7 +58,7 @@ Product ids are strings because JSON only accepts text keys.
 * `lire_texte`, `lire_entier`, `lire_prix`, `confirmer`
 
 ### Dependencies (one direction only)
-* `main.py` imports `produits`, `ventes`, `outils`
+* `menu.py` imports `produits`, `ventes`, `outils`
 * `produits.py` imports `outils`
 * `ventes.py` imports `outils`
 
@@ -84,7 +84,7 @@ Product ids are strings because JSON only accepts text keys.
 * [ ] `reapprovisionner(donnees)`: existing id, quantity above 0, update stock, save
 * [ ] Test: add 2 products, display, restock one, check `magasin.json`
 
-### Step 3: main.py (Question 1 complete)
+### Step 3: menu.py (Question 1 complete)
 * [ ] Load the data at startup and stop if the result is `None`
 * [ ] `afficher_menu()` and a `while` loop until the user enters 0
 * [ ] Handle invalid menu choices
@@ -96,7 +96,7 @@ Product ids are strings because JSON only accepts text keys.
 * [ ] `enregistrer_vente(donnees)`: subtotals and total, summary, OUI/NON, then reduce stock and add the sale in one save
 * [ ] Empty cart or NON changes nothing
 * [ ] `afficher_historique(donnees)`: list (id, date, total), then lines of a selected sale
-* [ ] Connect options 4 and 5 in `main.py`
+* [ ] Connect options 4 and 5 in `menu.py`
 * [ ] Test: sell 2 products, try a quantity above stock, check stock after the sale, restart and check the history
 
 ### Step 5: Deliverables
@@ -123,7 +123,7 @@ Product ids are strings because JSON only accepts text keys.
 14. Corrupted `magasin.json`, file not overwritten
 
 ## Work split suggestion
-* Member A: Steps 1 to 3 (`outils.py`, `produits.py`, `main.py`)
+* Member A: Steps 1 to 3 (`outils.py`, `produits.py`, `menu.py`)
 * Member B: Step 4 (`ventes.py`) and the report template with the test table
 * Together: integration, demo rehearsal, screenshots, final report
 
