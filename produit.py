@@ -64,4 +64,3 @@ def afficher_catalogue(donnees):
             f"{produit['quantite']:g}"
         )
 
-afficher_catalogue(donnees)
