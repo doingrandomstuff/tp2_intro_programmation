@@ -4,7 +4,6 @@ import json
 
 filename = "magasin.json"
 
-
 # sauvegarder un dictionnaire "d"
 def sauvegarder(d):
     if type(d) != type({}):
@@ -33,12 +32,7 @@ def charger():
 
 # créer la structure vide si ya aucune données existantes
 def init_structure_vide():
-    return {"produits":[], "quantite": []}
-
-
-# créer un dictionnaire pour un nouveau produit (classes are better tho)
-def creer_produit(id, nom, prix_unitaire, quantite):
-    return {"id": id, "nom": nom, "prix_unitaire": prix_unitaire, "quantite": quantite}
+    return {"produits":[], "historique": [], "prochain_produit": 1, "prochaine_vente": 1}
 
 # conversions
 
