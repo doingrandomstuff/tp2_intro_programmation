@@ -1,0 +1,2 @@
+def vente(id):
+    if 
