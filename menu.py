@@ -1,4 +1,4 @@
-from produits import *
+from produit import *
 from outils import *
 donnees = charger()
 
@@ -23,7 +23,7 @@ while True:
 
     if choix == 1:
         ajout_produit(donnees)
-        sauvegarder(donnees)
+
     elif choix == 2:
         pass
     elif choix == 3:

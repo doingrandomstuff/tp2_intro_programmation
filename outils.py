@@ -18,12 +18,12 @@ def sauvegarder(d):
 
  # lire le fichier et charger les données (d = charger())
 def charger():
-    if not os.path.exists(FICHIER) or os.path.getsize(FICHIER) == 0:
-        donnees = donnees_vides()
+    if not os.path.exists(filename) or os.path.getsize(filename) == 0:
+        donnees = init_structure_vide()
         sauvegarder(donnees)
         return donnees  # first run only
     try:
-        with open(FICHIER, "r") as f:
+        with open(filename, "r") as f:
             return json.load(f)  # the counter comes back with the data
     except (OSError, json.JSONDecodeError):
         print("Erreur : magasin.json est invalide, fichier non modifié.")
@@ -50,7 +50,7 @@ def safe_cast(s, fonction_conversion, valeur_defaut):
         return fonction_conversion(s)
 
     except ValueError:
-        return valeur_defaut    
+        return valeur_defaut
 
 # afficher une liste avec espacement
 # args et longueurs sont tuples
