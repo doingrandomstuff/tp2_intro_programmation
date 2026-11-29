@@ -2,7 +2,15 @@ import data
 # import module_catalogue
 # import module_ventes
 from conversion import safe_cast
+from produit import ajout_produit
 
+#########    Variable
+
+product_details = {}
+next_id = 1
+
+
+#########    Main
 while True:
     print("1. Ajouter un produit")
     print("2. Afficher le catalogue")
@@ -14,7 +22,9 @@ while True:
     choix = safe_cast(input("Choix : "),int,10)
 
     if choix == 1:
-        pass
+        ajout_produit()
+        next_id += 1
+
     elif choix == 2:
         pass
     elif choix == 3:
