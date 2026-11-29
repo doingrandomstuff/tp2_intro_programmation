@@ -1,18 +1,19 @@
 import datetime
 import outils
 from outils import safe_cast
+from outils import print_liste
 
 def afficher_panier(panier):
     produits = outils.charger()["produits"]
 
-    print("ID | Produit | Qte | Prix unitaire | Sous-total")
+    print_liste(("ID","Produit","Qte", "Prix unit. ($)", "Sous-total ($)"),(10,30,6,15,15))
     
     for id in panier:
         produit = produits[id]
     
         if produit:
             soustotal = produit["prix"] * panier[id]
-            print(id,"|",produit["nom"],"|",panier[id],"|",produit["prix"],"$ |",soustotal,"$")
+            print_liste((id,produit["nom"],panier[id], produit["prix"], soustotal),(10,30,6,15,10))
 
     print("-" * 40)
 
@@ -117,13 +118,13 @@ def historique():
     data = outils.charger()
 
     print("------------------ Historique de ventes --------------------")
-    print("Vente # | Date | Total")
+    print_liste(("Vente #", "Date", "Total ($)"), (10,10,15))
 
     for id in data["historique"]:
         date = data["historique"][id]["date"]
         total = data["historique"][id]["total"]
 
-        print(id,"|",date,"|",total, "$")
+        print_liste((id,date,total),(10,10,15))
 
     print("-" * 40) 
 

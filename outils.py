@@ -46,3 +46,19 @@ def safe_cast(s, fonction_conversion, valeur_defaut):
 
     except ValueError:
         return valeur_defaut    
+
+# afficher une liste avec espacement
+# args et longueurs sont tuples
+
+def print_liste(args,longueurs):
+    print_str = ""
+
+    for i in range(len(args)):
+        string = str(args[i])
+        longueur = longueurs[i]
+        print_str = print_str + string.ljust(longueur)
+
+        if i < len(args) - 1:
+            print_str = print_str + " | "
+
+    print(print_str)
