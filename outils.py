@@ -1,22 +1,54 @@
+# data
+
 import json
-import os
-FICHIER = "magasin.json"
 
-def donnees_vides():
-    return {"produits": {}, "ventes": [], "prochain_produit": 1, "prochaine_vente": 1}
+filename = "magasin.json"
 
-def charger_donnees():
-    if not os.path.exists(FICHIER):
-        return donnees_vides()
+
+# sauvegarder un dictionnaire "d"
+def sauvegarder(d):
+    if type(d) != type({}):
+        raise TypeError("d doit être un dictionnaire")
+
+    with open(filename, "w") as file:
+        json.dump(d, file) # écriture dans fichier magasin.json
+
+    print("Sauvegarde réussie")
+
+
+ # lire le fichier et charger les données (d = charger())
+def charger():
+    d = {}  
+
     try:
-        with open(FICHIER, "r", encoding="utf-8") as f:
-            return json.load(f)         # the counter comes back with the data
-    except (OSError, json.JSONDecodeError):
-        print("Erreur : magasin.json est invalide, fichier non modifié.")
-        return None
+        with open(filename, "r") as file:
+            d = json.load(file)
 
-def sauvegarder(donnees):
-    json_str = json.dumps(donnees, indent=4)
-    with open("magasin.json", "w") as f:
-        f.dump(json_str)
+    except json.JSONDecodeError: # fichier invalide/vide
+        print("Aucune sauvegarde valide trouvée.")
+        d = init_structure_vide()
 
+    return d
+
+
+# créer la structure vide si ya aucune données existantes
+def init_structure_vide():
+    return {"produits":[], "quantite": []}
+
+
+# créer un dictionnaire pour un nouveau produit (classes are better tho)
+def creer_produit(id, nom, prix_unitaire, quantite):
+    return {"id": id, "nom": nom, "prix_unitaire": prix_unitaire, "quantite": quantite}
+
+# conversions
+
+# utils pour input sécuritaire
+
+# convertir valeur s en utilisant une fonction de conversion (int, float, etc)
+# si une erreur se produit on retournera valeur_defaut
+def safe_cast(s, fonction_conversion, valeur_defaut):
+    try:
+        return fonction_conversion(s)
+
+    except ValueError:
+        return valeur_defaut    
