@@ -8,6 +8,7 @@ if donnees is None:
 
 #########    Main
 while True:
+    print("\n--------------MENU--------------\n")
     print("1. Ajouter un produit")
     print("2. Afficher le catalogue")
     print("3. Réapprovisionner")
@@ -17,7 +18,7 @@ while True:
 
     while True:
         try:
-            choix = int(input("Choix : "))
+            choix = int(input("\nChoix : "))
             break
         except ValueError:
             print("Veuillez entrer un numéro de menu.")
@@ -27,7 +28,7 @@ while True:
     elif choix == 2:
         afficher_catalogue(donnees)
     elif choix == 3:
-        pass#reapprovisionner()
+        reapprovisionner(donnees)
     elif choix == 4:
         vente.enregistrer_vente()
     elif choix == 5:

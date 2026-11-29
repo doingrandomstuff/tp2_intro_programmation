@@ -20,17 +20,16 @@ def ajout_produit(donnees):
         break
 
     produit_prix = int(input("Prix Unitaire: "))
-    prix = 0
-    while prix <= 0 :
-        prix = float(input("Entrer un prix valid: "))
+    while produit_prix <= 0 :
+        produit_prix = float(input("Entrer un prix valid: "))
     else:
         print(f"Le prix du produit {produit_nom} est: {produit_prix}")
 
-    qte = float(input("Quantite initial: "))
-    while qte <= 0 :
-        qte = int(input("Entrer une quantite valid: "))
+    produit_quantite = float(input("Quantite initial: "))
+    while produit_quantite <= 0 :
+        produit_quantite = int(input("Entrer une quantite valid: "))
     else:
-        print("Quantite: ",qte)
+        print("Quantite: ",produit_quantite)
 
     produit_details = {
         "nom": produit_nom,
@@ -51,6 +50,7 @@ def afficher_catalogue(donnees):
 
     if not produits:
         print("Le catalogue est vide.")
+        print("\n\n")
         return
 
     print("ID | Nom | Prix unitaire | Quantité")
@@ -64,3 +64,40 @@ def afficher_catalogue(donnees):
             f"{produit['quantite']:g}"
         )
 
+def reapprovisionner(donnees):
+    produits = donnees["produits"]
+
+    if not produits:
+        print("Aucun produit dans le catalogue.")
+        return
+
+    for produit_id, produit in produits.items():
+        print(
+            f"{produit_id} | "
+            f"{produit['nom']} | "
+            f"{produit['prix']:.2f} | "
+            f"{produit['quantite']:g}"
+        )
+    produit_id = input("ID du produit à réapprovisionner : ").strip().upper()
+
+    if produit_id not in produits:
+        print("ID de produit introuvable.")
+        return
+
+    while True:
+        try:
+            quantite_ajoutee = float(input("Quantité à ajouter : "))
+            if quantite_ajoutee > 0:
+                break
+            print("La quantité doit être supérieure à zéro.")
+        except ValueError:
+            print("Entrez un nombre valide.")
+
+    produit = produits[produit_id]
+    produit["quantite"] += quantite_ajoutee
+
+    sauvegarder(donnees)
+    print(
+        f"Stock mis à jour : {produit['nom']} "
+        f"({produit['quantite']} en stock)."
+    )
