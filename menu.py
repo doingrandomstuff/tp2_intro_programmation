@@ -1,8 +1,8 @@
-import data
+import outils
 # import module_catalogue
-# import module_ventes
-from conversion import safe_cast
-from produit import ajout_produit
+import vente
+from outils import safe_cast
+#from produit import ajout_produit
 
 #########    Variable
 
@@ -22,17 +22,18 @@ while True:
     choix = safe_cast(input("Choix : "),int,10)
 
     if choix == 1:
-        ajout_produit()
-        next_id += 1
+        #ajout_produit()
+        #next_id += 1
+        pass
 
     elif choix == 2:
         pass
     elif choix == 3:
         pass
     elif choix == 4:
-        pass
+        vente.enregistrer_vente()
     elif choix == 5:
-        pass
+        vente.historique()
     elif choix == 0:
         print("Programme terminé")
         #data.sauvegarder()
