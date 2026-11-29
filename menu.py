@@ -1,9 +1,9 @@
 from produits import *
 from outils import *
-donnees = charger_donnees()
+donnees = charger()
 
 if donnees is None:
-    donnees = donnees_vides()
+    donnees = init_structure_vide()
 
 #########    Main
 while True:
@@ -29,7 +29,7 @@ while True:
     elif choix == 3:
         pass
     elif choix == 4:
-        pass
+        enregistrer_vente()
     elif choix == 5:
         pass
     elif choix == 0:
