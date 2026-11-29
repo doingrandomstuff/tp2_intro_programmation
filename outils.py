@@ -1,6 +1,7 @@
 # data
 
 import json
+import os
 
 filename = "magasin.json"
 
