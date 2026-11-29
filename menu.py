@@ -1,14 +1,9 @@
-import outils
-# import module_catalogue
-import vente
-from outils import safe_cast
-#from produit import ajout_produit
+from produits import *
+from outils import *
+donnees = charger_donnees()
 
-#########    Variable
-
-product_details = {}
-next_id = 1
-
+if donnees is None:
+    donnees = donnees_vides()
 
 #########    Main
 while True:
@@ -19,24 +14,25 @@ while True:
     print("5. Historique des ventes")
     print("0. Quitter")
 
-    choix = safe_cast(input("Choix : "),int,10)
+    while True:
+        try:
+            choix = int(input("Choix : "))
+            break
+        except ValueError:
+            print("Veuillez entrer un numéro de menu.")
 
     if choix == 1:
-        #ajout_produit()
-        #next_id += 1
-        pass
-
+        ajout_produit(donnees)
+        sauvegarder(donnees)
     elif choix == 2:
         pass
     elif choix == 3:
         pass
     elif choix == 4:
-        vente.enregistrer_vente()
+        pass
     elif choix == 5:
-        vente.historique()
+        pass
     elif choix == 0:
         print("Programme terminé")
         #data.sauvegarder()
         break
-    else:
-        print("Choix invalide.")
