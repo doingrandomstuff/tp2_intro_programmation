@@ -2,7 +2,7 @@
 
 def ajout_produit():
     produit_nom = ""
-    while produit_nom == ""
+    while produit_nom == "":
         nom = input("Nom du produit: ")
         if nom.strip() == "":
             print("Le nom ne peut pas être vide.")
