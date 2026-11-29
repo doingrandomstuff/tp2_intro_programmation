@@ -25,7 +25,7 @@ def ajout_produit(donnees):
     else:
         print(f"Le prix du produit {produit_nom} est: {produit_prix}")
 
-    produit_quantite = float(input("Quantite initial: "))
+    produit_quantite = int(input("Quantite initial: "))
     while produit_quantite <= 0 :
         produit_quantite = int(input("Entrer une quantite valid: "))
     else:
@@ -61,7 +61,7 @@ def afficher_catalogue(donnees):
             f"{produit_id} | "
             f"{produit['nom']} | "
             f"{produit['prix']:.2f} | "
-            f"{produit['quantite']:g}"
+            f"{produit['quantite']}"
         )
 
 def reapprovisionner(donnees):
@@ -76,7 +76,7 @@ def reapprovisionner(donnees):
             f"{produit_id} | "
             f"{produit['nom']} | "
             f"{produit['prix']:.2f} | "
-            f"{produit['quantite']:g}"
+            f"{produit['quantite']}"
         )
     produit_id = input("ID du produit à réapprovisionner : ").strip().upper()
 
