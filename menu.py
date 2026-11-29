@@ -25,7 +25,7 @@ while True:
         ajout_produit(donnees)
 
     elif choix == 2:
-        pass
+        afficher_catalogue(donnees)
     elif choix == 3:
         pass
     elif choix == 4:
