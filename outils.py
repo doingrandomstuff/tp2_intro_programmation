@@ -2,32 +2,68 @@
 
 import json
 import os
+import shutil
 
-filename = "magasin.json"
+mainfile = "magasin.json"
+tempfile = "magasin_temp.json"
+
+# sauvegarder dans le fichier principal depuis un fichier temporaire
+def sauvegarder_sauvegarde_principale():
+    try:
+        with open(tempfile,"r") as temp:
+            json.load(temp)
+    except (FileNotFoundError, json.JSONDecodeError):
+        print("Erreur de sauvegarde: fichier temporaire invalide")
+        print("La sauvegarde ne sera pas modifiée.")
+    else:
+        shutil.copyfile(tempfile,mainfile)
+
+
+def charger_sauvegarde_principale():
+    donnees = {}
+
+    if not os.path.exists(mainfile) or os.path.getsize(mainfile) == 0:
+        donnees = init_structure_vide()
+        with open(mainfile, "w") as f:
+            json.dump(donnees,f)
+    else:
+        try:
+            with open(mainfile, "r") as f:
+                donnees = json.load(f) 
+
+        except json.JSONDecodeError:
+            print("Sauvegarde invalide. Vérifiez le fichier de sauvegarde.")
+            raise json.JSONDecodeError
+
+    with open(tempfile, "w") as temp:
+        json.dump(donnees, temp)
+
+    return donnees
 
 # sauvegarder un dictionnaire "d"
 def sauvegarder(d):
     if type(d) != type({}):
         raise TypeError("d doit être un dictionnaire")
 
-    with open(filename, "w") as file:
-        json.dump(d, file) # écriture dans fichier magasin.json
+    with open(tempfile, "w") as file:
+        json.dump(d, file) # écriture dans fichier magasin_temp.json
 
     print("Sauvegarde réussie")
 
 
  # lire le fichier et charger les données (d = charger())
 def charger():
-    if not os.path.exists(FICHIER) or os.path.getsize(FICHIER) == 0:
-        donnees = donnees_vides()
-        sauvegarder(donnees)
-        return donnees  # first run only
+    d = {}  
+
     try:
-        with open(FICHIER, "r") as f:
-            return json.load(f)  # the counter comes back with the data
-    except (OSError, json.JSONDecodeError):
-        print("Erreur : magasin.json est invalide, fichier non modifié.")
-        return None
+        with open(tempfile, "r") as file:
+            d = json.load(file)
+
+    except (OSError, json.JSONDecodeError): # fichier invalide/vide
+        print("Aucune sauvegarde valide trouvée.")
+        d = charger_sauvegarde_principale()
+
+    return d
 
 
 # créer la structure vide si ya aucune données existantes
