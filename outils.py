@@ -17,22 +17,26 @@ def sauvegarder(d):
 
  # lire le fichier et charger les données (d = charger())
 def charger():
-    d = {}  
-
+    if not os.path.exists(FICHIER) or os.path.getsize(FICHIER) == 0:
+        donnees = donnees_vides()
+        sauvegarder(donnees)
+        return donnees  # first run only
     try:
-        with open(filename, "r") as file:
-            d = json.load(file)
-
-    except json.JSONDecodeError: # fichier invalide/vide
-        print("Aucune sauvegarde valide trouvée.")
-        d = init_structure_vide()
-
-    return d
+        with open(FICHIER, "r") as f:
+            return json.load(f)  # the counter comes back with the data
+    except (OSError, json.JSONDecodeError):
+        print("Erreur : magasin.json est invalide, fichier non modifié.")
+        return None
 
 
 # créer la structure vide si ya aucune données existantes
 def init_structure_vide():
-    return {"produits":[], "historique": [], "prochain_produit": 1, "prochaine_vente": 1}
+    return {
+        "produits": {},
+        "ventes": [],
+        "prochain_produit": 1,
+        "prochaine_vente": 1
+    }
 
 # conversions
 
