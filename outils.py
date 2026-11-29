@@ -17,6 +17,7 @@ def sauvegarder_sauvegarde_principale():
         print("La sauvegarde ne sera pas modifiée.")
     else:
         shutil.copyfile(tempfile,mainfile)
+        os.remove(tempfile)
 
 
 def charger_sauvegarde_principale():
