@@ -31,13 +31,13 @@ def enregistrer_vente():
         produits = outils.charger()["produits"]
 
         if choix == 1:
-            id = input("Entrez le produit ID : ").strip().lower() # string type
+            id = input("Entrez le produit ID : ").strip().upper() # string type
 
             if id in produits:
                 qte = safe_cast(input("Entrez la quantité : "),int,0)
 
                 if qte > 0:
-                    stock = produits[id]["stock"]
+                    stock = produits[id]["quantite"]
                     qte_totale = qte
 
                     if id in panier:
@@ -101,7 +101,7 @@ def enregistrer_vente():
                     historique[prochaine_vente] = vente
 
                     for id in panier:
-                        data["produits"][id]["stock"] -= panier[id] # diminuer le stock
+                        data["produits"][id]["quantite"] -= panier[id] # diminuer le stock
 
                     data["prochaine_vente"] += 1
 
