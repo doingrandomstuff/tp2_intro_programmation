@@ -71,7 +71,7 @@ def charger():
 def init_structure_vide():
     return {
         "produits": {},
-        "historique": [],
+        "historique": {},
         "prochain_produit": 1,
         "prochaine_vente": 1
     }
