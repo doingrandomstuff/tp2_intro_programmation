@@ -1,3 +1,4 @@
 __pycache__/
 magasin.json
-magasin_temp.json
+.gitignore
+*

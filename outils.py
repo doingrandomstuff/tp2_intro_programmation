@@ -86,7 +86,7 @@ def safe_cast(s, fonction_conversion, valeur_defaut):
         return fonction_conversion(s)
 
     except ValueError:
-        return valeur_defaut    
+        return valeur_defaut
 
 # afficher une liste avec espacement
 # args et longueurs sont tuples

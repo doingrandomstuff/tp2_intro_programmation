@@ -1,11 +1,22 @@
+from outils import *
 
+def ajout_produit(donnees):
+    while True:
+        nom = input("Nom du produit : ").strip()
 
-def ajout_produit():
-    produit_nom = ""
-    while produit_nom == "":
-        nom = input("Nom du produit: ")
-        if nom.strip() == "":
+        if not nom:
             print("Le nom ne peut pas être vide.")
+            continue
+
+        deja_utilise = any(
+            produit["nom"].strip().casefold() == nom.casefold()
+            for produit in donnees["produits"].values()
+        )
+
+        if deja_utilise:
+            print("Le nom du produit est déjà utilisé.")
+            continue
+
         return nom
 
     produit_prix = int(input("Prix Unitaire: "))
@@ -28,3 +39,4 @@ def ajout_produit():
                                 }
 
     print(product_details)
+    sauvegarder(donnees)
