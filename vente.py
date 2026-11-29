@@ -31,7 +31,7 @@ def enregistrer_vente():
         produits = outils.charger()["produits"]
 
         if choix == 1:
-            id = input("Entrez le produit ID : ").strip.lower() # string type
+            id = input("Entrez le produit ID : ").strip().lower() # string type
 
             if id in produits:
                 qte = safe_cast(input("Entrez la quantité : "),int,0)
