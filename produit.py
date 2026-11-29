@@ -2,14 +2,14 @@ from outils import *
 
 def ajout_produit(donnees):
     while True:
-        nom = input("Nom du produit : ").strip()
+        produit_nom = input("Nom du produit : ").strip()
 
-        if not nom:
+        if not produit_nom:
             print("Le nom ne peut pas être vide.")
             continue
 
         deja_utilise = any(
-            produit["nom"].strip().casefold() == nom.casefold()
+            produit["nom"].strip().casefold() == produit_nom.casefold()
             for produit in donnees["produits"].values()
         )
 
@@ -17,7 +17,7 @@ def ajout_produit(donnees):
             print("Le nom du produit est déjà utilisé.")
             continue
 
-        return nom
+        break
 
     produit_prix = int(input("Prix Unitaire: "))
     prix = 0
@@ -32,11 +32,36 @@ def ajout_produit(donnees):
     else:
         print("Quantite: ",qte)
 
-    product_id = f"P{next_id:02d}"
-    product_details[product_id]={   "nom":nom,
-                                    "prix":prix,
-                                    "quantite":qte
-                                }
+    produit_details = {
+        "nom": produit_nom,
+        "prix": produit_prix,
+        "quantite": produit_quantite
+    }
 
-    print(product_details)
+    produit_id = f"P{donnees['prochain_produit']:02d}"
+    donnees["produits"][produit_id] = produit_details
+    donnees["prochain_produit"] += 1
+
+    print(donnees)
+    print("\n")
     sauvegarder(donnees)
+
+def afficher_catalogue(donnees):
+    produits = donnees["produits"]
+
+    if not produits:
+        print("Le catalogue est vide.")
+        return
+
+    print("ID | Nom | Prix unitaire | Quantité")
+    print("-" * 50)
+
+    for produit_id, produit in produits.items():
+        print(
+            f"{produit_id} | "
+            f"{produit['nom']} | "
+            f"{produit['prix']:.2f} | "
+            f"{produit['quantite']:g}"
+        )
+
+afficher_catalogue(donnees)
