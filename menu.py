@@ -24,11 +24,11 @@ while True:
             print("Veuillez entrer un numéro de menu.")
 
     if choix == 1:
-        ajout_produit(donnees)
+        ajout_produit()
     elif choix == 2:
-        afficher_catalogue(donnees)
+        afficher_catalogue()
     elif choix == 3:
-        reapprovisionner(donnees)
+        reapprovisionner()
     elif choix == 4:
         print("\n--------------VENTE--------------\n")
         vente.enregistrer_vente()

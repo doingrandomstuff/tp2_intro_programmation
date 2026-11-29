@@ -1,6 +1,8 @@
 from outils import *
 
-def ajout_produit(donnees):
+def ajout_produit():
+    donnees = charger()
+
     while True:
         produit_nom = input("Nom du produit : ").strip()
 
@@ -45,7 +47,9 @@ def ajout_produit(donnees):
     print("\n")
     sauvegarder(donnees)
 
-def afficher_catalogue(donnees):
+def afficher_catalogue():
+    donnees = charger()
+
     produits = donnees["produits"]
 
     if not produits:
@@ -64,7 +68,9 @@ def afficher_catalogue(donnees):
             f"{produit['quantite']}"
         )
 
-def reapprovisionner(donnees):
+def reapprovisionner():
+    donnees = charger()
+    
     produits = donnees["produits"]
 
     if not produits:
