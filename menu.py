@@ -1,4 +1,5 @@
-from produit import *
+import produit
+import vente
 from outils import *
 donnees = charger()
 
@@ -22,17 +23,16 @@ while True:
             print("Veuillez entrer un numéro de menu.")
 
     if choix == 1:
-        ajout_produit(donnees)
-
+        produit.ajout_produit(donnees)
     elif choix == 2:
-        pass
+        produit.afficher_catalogue()
     elif choix == 3:
-        pass
+        produit.reapprovisionner()
     elif choix == 4:
-        enregistrer_vente()
+        vente.enregistrer_vente()
     elif choix == 5:
-        pass
+        vente.historique()
     elif choix == 0:
         print("Programme terminé")
-        #data.sauvegarder()
+        sauvegarder_sauvegarde_principale()
         break
