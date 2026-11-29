@@ -19,15 +19,15 @@ def ajout_produit(donnees):
 
         break
 
-    produit_prix = int(input("Prix Unitaire: "))
+    produit_prix = safe_cast(input("Prix Unitaire: "),float,0)
     while produit_prix <= 0 :
-        produit_prix = float(input("Entrer un prix valid: "))
+        produit_prix = safe_cast(input("Entrer un prix valid: "),float,0)
     else:
         print(f"Le prix du produit {produit_nom} est: {produit_prix}")
 
-    produit_quantite = int(input("Quantite initial: "))
+    produit_quantite = safe_cast(input("Quantite initial: "),int,0)
     while produit_quantite <= 0 :
-        produit_quantite = int(input("Entrer une quantite valid: "))
+        produit_quantite = safe_cast(input("Entrer une quantite valid: "),int,0)
     else:
         print("Quantite: ",produit_quantite)
 
@@ -85,13 +85,10 @@ def reapprovisionner(donnees):
         return
 
     while True:
-        try:
-            quantite_ajoutee = float(input("Quantité à ajouter : "))
-            if quantite_ajoutee > 0:
-                break
-            print("La quantité doit être supérieure à zéro.")
-        except ValueError:
-            print("Entrez un nombre valide.")
+        quantite_ajoutee = safe_cast(input("Quantité à ajouter : "),int,-1)
+        if quantite_ajoutee > 0:
+            break
+        print("La quantité doit être entière et supérieure à zéro.")
 
     produit = produits[produit_id]
     produit["quantite"] += quantite_ajoutee
