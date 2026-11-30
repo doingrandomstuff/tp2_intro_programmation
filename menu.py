@@ -1,10 +1,6 @@
-from produit import *
+import produit
 import vente
 from outils import *
-donnees = charger()
-
-if donnees is None:
-    donnees = init_structure_vide()
 
 #########    Main
 while True:
@@ -24,11 +20,11 @@ while True:
             print("Veuillez entrer un numéro de menu.")
 
     if choix == 1:
-        ajout_produit()
+        produit.ajout_produit()
     elif choix == 2:
-        afficher_catalogue()
+        produit.afficher_catalogue()
     elif choix == 3:
-        reapprovisionner()
+        produit.reapprovisionner()
     elif choix == 4:
         print("\n--------------VENTE--------------\n")
         vente.enregistrer_vente()
